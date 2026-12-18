@@ -1,3 +1,8 @@
+## Disclaimer:
+A continuation of the original Baybayin Translator originally created by @Joaquin Palomares. Development is being continued independently with the goal of completing the project's original vision.
+
+From here follows the original content.
+
 Creating a Baybayin Translator in C++
 English 2 Q2 Milestone 2: Progress Tracker
 Joaquin Palomares of 8 - Camia, December 16, 2026
