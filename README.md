@@ -3,6 +3,9 @@ A continuation of the original Baybayin Translator originally created by @Joaqui
 
 (From here follows the original content.)
 
+## About
+This is a Baybayin Translator that translates a user inputted Filipino word into Baybayin script.
+
 ## Original Content: 
 Creating a Baybayin Translator in C++
 English 2 Q2 Milestone 2: Progress Tracker
