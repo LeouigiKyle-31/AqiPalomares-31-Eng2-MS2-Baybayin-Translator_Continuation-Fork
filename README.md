@@ -3,7 +3,7 @@
 ### Disclaimer:
 A continuation of the original Baybayin Translator originally created by @Joaquin-Palomares. Development is being continued independently with the goal of completing the project's original vision.
 
-_(The original content can be found below)_
+_(The original content of the README can be found below)_
 
 ## About
 This is a Tagalog Baybayin ~~Translator~~ Transliterator that translates a user inputted Filipino word into Baybayin script.
