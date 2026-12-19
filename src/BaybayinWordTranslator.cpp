@@ -37,7 +37,11 @@ int main() {
   while (indexCounter != (filipinoWord.size()+1)) {
 
     char currentLetter = filipinoWord[indexCounter];
-    char nextLetter = filipinoWord[indexCounter + 1];
+
+    char nextLetter = '\0'; // Initialize nextLetter with null value
+    if (indexCounter + 1 < filipinoWord.size()) {
+      char nextLetter = filipinoWord[indexCounter + 1];
+    }
 
     cout << currentLetter << ' ';
 
