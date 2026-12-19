@@ -2,6 +2,7 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <windows.h>
 using namespace std;
 
 string baybayin_convert(string fphoneme) {
@@ -23,14 +24,22 @@ string chartos(char character) {
 }
 
 int main() {
-    string filipinoWord = "Magasasaka";
+
+    SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
+
+
+    string filipinoWord = "Magsasaka";
     string baybayinWord{};
     vector<char> consonants = {'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z'};
     vector<char> vowels = {'a', 'e', 'i', 'o', 'u'};
+
+
     int indexCounter = 0;
-    while (indexCounter != (filipinoWord.size() + 1)) {
+    while (indexCounter != (filipinoWord.size())) {
+
         char currentLetter = filipinoWord[indexCounter];
         char nextLetter = filipinoWord[indexCounter + 1];
+    
         cout << currentLetter << ' ';
 
         int consonantPresent = count(consonants.begin(), consonants.end(), currentLetter);
@@ -54,7 +63,8 @@ int main() {
         indexCounter++; 
     }
 
-    cout << baybayinWord << endl;
+    cout<<endl;
+    cout <<"Translated: "<< baybayinWord << endl;
     return 0;
 }
 
