@@ -1,8 +1,11 @@
 #include <algorithm>
+#include <cctype>
 #include <iostream>
+#include <string>
 #include <map>
 #include <vector>
 #include <windows.h>
+
 
 using namespace std;
 
@@ -19,13 +22,23 @@ int main() {
 
   SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
 
-  string filipinoWord = "pilipinas";
-  // TODO: Add User input here
+  string filipinoWord{};
+  
+  cout << "=====Baybayin Transliterator=====\n\n";
+  cout << "Originally created by @Joaquin-Palomares\n";
+  cout << "Improved and being worked upon by @LeouigiKyle-31\n\n";
+  cout << "Enter any native Filipino word to translate below\n> ";
+
+  getline(cin,filipinoWord);
+  transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
+    [](unsigned char c){ return tolower(c); }); // Convert input to lowercase
+
 
   string baybayinWord{};
   const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
                                      "k", "l", "m", "n", "p", "q", "r",
                                      "s", "t", "v", "w", "x", "y", "z"};
+
   const vector<string> vowels = {"a", "e", "i", "o", "u"};
 
   int indexCounter = 0;
@@ -38,7 +51,6 @@ int main() {
       nextLetter = filipinoWord.substr(indexCounter + 1, 1);
     }
 
-    cout << currentLetter << " ";
 
     int consonantPresent =
         count(consonants.begin(), consonants.end(),
