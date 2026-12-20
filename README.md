@@ -16,11 +16,11 @@ This is a Tagalog Baybayin ~~Translator~~ Transliterator that translates a user 
 ```bash
 git clone https://github.com/LeouigiKyle-31/AqiPalomares-31-Eng2-MS2-Baybayin-Translator_Continuation-Fork.git
 ```
-2. Build a program with a GCC (g++) or Clang (clang++) compiler.
+2. Build the program with a GCC (g++) or Clang (clang++) compiler.
 
 3. Click the final `.exe` to run it.
 
-4. Follow the instructions in the `.exe`.
+4. Follow the instructions in the program.
 
 ## Original Content: 
 Creating a Baybayin Translator in C++
