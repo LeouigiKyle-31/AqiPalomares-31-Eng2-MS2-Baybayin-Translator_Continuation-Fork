@@ -19,7 +19,7 @@ int main() {
 
   SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
 
-  string filipinoWord = "kain";
+  string filipinoWord = "pilipinas";
   // TODO: Add User input here
 
   string baybayinWord{};
@@ -61,7 +61,11 @@ int main() {
       } else {
         baybayinWord += "᜔";
       }
-      if (currentLetter != "ng") {++indexCounter;}
+
+      if (currentLetter != "ng") {
+        ++indexCounter;
+      }
+
     } else {
       baybayinWord += baybayin_convert(currentLetter);
     }
@@ -73,5 +77,3 @@ int main() {
   return 0;
 }
 
-// b c d f g h j k l m n p q r s t v w x y z
-// ᜀᜁ᜵᜶ᜃᜄᜅᜆᜇᜈᜉᜊᜋᜌᜎᜏᜐᜑ
