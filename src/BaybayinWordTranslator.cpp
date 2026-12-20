@@ -1,11 +1,12 @@
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <iostream>
-#include <string>
+#include <limits>
 #include <map>
+#include <string>
 #include <vector>
 #include <windows.h>
-
 
 using namespace std;
 
@@ -21,71 +22,88 @@ string baybayin_convert(string phoneme) {
 int main() {
 
   SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
-
-  string filipinoWord{};
   
-  cout << "=====Baybayin Transliterator=====\n\n";
-  cout << "Originally created by @Joaquin-Palomares\n";
-  cout << "Improved and being worked upon by @LeouigiKyle-31\n\n";
-  cout << "Enter any native Filipino word to translate below\n> ";
+  while (true) {
 
-  getline(cin,filipinoWord);
-  transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
-    [](unsigned char c){ return tolower(c); }); // Convert input to lowercase
+    string filipinoWord{};
 
+    cout << "=====Baybayin Transliterator=====\n\n";
+    cout << "Originally created by @Joaquin-Palomares\n";
+    cout << "Improved and being worked upon by @LeouigiKyle-31\n\n";
+    cout << "Enter any native Filipino word to translate below\n> ";
 
-  string baybayinWord{};
-  const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
-                                     "k", "l", "m", "n", "p", "q", "r",
-                                     "s", "t", "v", "w", "x", "y", "z"};
+    getline(cin, filipinoWord);
+    transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
+              [](unsigned char c) {
+                return tolower(c);
+              }); // Convert input to lowercase
+    
+    //TODO: Input verification
 
-  const vector<string> vowels = {"a", "e", "i", "o", "u"};
+    string baybayinWord{};
+    const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
+                                       "k", "l", "m", "n", "p", "q", "r",
+                                       "s", "t", "v", "w", "x", "y", "z"};
 
-  int indexCounter = 0;
-  while (indexCounter < (filipinoWord.size())) {
+    const vector<string> vowels = {"a", "e", "i", "o", "u"};
 
-    string currentLetter = filipinoWord.substr(indexCounter, 1);
+    int indexCounter = 0;
+    while (indexCounter < (filipinoWord.size())) {
 
-    string nextLetter; // Initialize nextLetter with null value
-    if (indexCounter + 1 < filipinoWord.size()) {
-      nextLetter = filipinoWord.substr(indexCounter + 1, 1);
-    }
+      string currentLetter = filipinoWord.substr(indexCounter, 1);
 
-
-    int consonantPresent =
-        count(consonants.begin(), consonants.end(),
-              currentLetter); // Check if current letter is a consonant
-
-    if (consonantPresent != 0) {
-      if (currentLetter == "n" && nextLetter == "g") {
-        currentLetter = "ng";
-        ++indexCounter;
+      string nextLetter; // Initialize nextLetter with null value
+      if (indexCounter + 1 < filipinoWord.size()) {
+        nextLetter = filipinoWord.substr(indexCounter + 1, 1);
       }
 
-      baybayinWord += baybayin_convert(currentLetter);
+      int consonantPresent =
+          count(consonants.begin(), consonants.end(),
+                currentLetter); // Check if current letter is a consonant
 
-      if (nextLetter == "a") {
-        baybayinWord += "";
-      } else if (nextLetter == "e" || nextLetter == "i") {
-        baybayinWord += "ᜒ";
-      } else if (nextLetter == "o" || nextLetter == "u") {
-        baybayinWord += "ᜓ";
+      if (consonantPresent != 0) {
+        if (currentLetter == "n" && nextLetter == "g") {
+          currentLetter = "ng";
+          ++indexCounter;
+        }
+
+        baybayinWord += baybayin_convert(currentLetter);
+
+        if (nextLetter == "a") {
+          baybayinWord += "";
+        } else if (nextLetter == "e" || nextLetter == "i") {
+          baybayinWord += "ᜒ";
+        } else if (nextLetter == "o" || nextLetter == "u") {
+          baybayinWord += "ᜓ";
+        } else {
+          baybayinWord += "᜔";
+        }
+
+        if (currentLetter != "ng") {
+          ++indexCounter;
+        }
+
       } else {
-        baybayinWord += "᜔";
+        baybayinWord += baybayin_convert(currentLetter);
       }
-
-      if (currentLetter != "ng") {
-        ++indexCounter;
-      }
-
-    } else {
-      baybayinWord += baybayin_convert(currentLetter);
+      ++indexCounter;
     }
-    ++indexCounter;
-  }
 
-  cout << endl;
-  cout << "Translated: " << baybayinWord << endl;
+    cout << "Translated: " << baybayinWord << endl;
+    cout << "You can copy paste the text above to its intended destination";
+
+    string repeatDecision{};
+    cout << "\nDo you wanna run the program again?[Y/n]: ";
+    cin >> repeatDecision;
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (repeatDecision == "Y" || repeatDecision == "y") {
+      system("cls");
+    } else {
+      break;
+    }
+  }
+  system("pause"); // Prevent unexpected closure of program
   return 0;
 }
-
