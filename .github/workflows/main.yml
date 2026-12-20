@@ -22,7 +22,7 @@ jobs:
       - name: Compile
         shell: msys2 {0}
         run: |
-          g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 main.cpp -o baybayin.exe
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 BaybayinWordTranslator.cpp -o baybayin.exe
 
       - name: Run program
         shell: msys2 {0}
