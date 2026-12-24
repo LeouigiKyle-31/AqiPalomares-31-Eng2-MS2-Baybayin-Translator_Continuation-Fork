@@ -65,8 +65,7 @@ int main() {
         if (currentLetter == "n" && nextLetter == "g") {
           currentLetter = "ng";
           ++indexCounter;
-        }
-
+        }      
         baybayinWord += baybayin_convert(currentLetter);
 
         if (nextLetter == "a") {
@@ -96,7 +95,8 @@ int main() {
     cout << "\nDo you wanna run the program again?[Y/n]: ";
     cin >> repeatDecision;
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear input buffer to avoid skipping next input
+
 
     if (repeatDecision == "Y" || repeatDecision == "y") {
       system("cls");
