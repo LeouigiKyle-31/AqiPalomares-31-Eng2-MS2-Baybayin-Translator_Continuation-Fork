@@ -19,6 +19,15 @@ string baybayin_convert(string phoneme) {
   return BAYBAYIN_MAP.at(phoneme);
 };
 
+bool numInInput(string inputString){
+  for(const auto& character : inputString){
+    if (isdigit(character)){
+      return true;
+    }
+  }
+  return false;
+}
+
 int main() {
 
   SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
@@ -38,7 +47,13 @@ int main() {
                 return tolower(c);
               }); // Convert input to lowercase
     
-    //TODO: Input verification
+
+    while (numInInput(filipinoWord)){
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      
+      
+    }
+
 
     string baybayinWord{};
     const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
