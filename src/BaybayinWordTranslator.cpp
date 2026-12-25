@@ -49,9 +49,16 @@ int main() {
     
 
     while (numInInput(filipinoWord)){
-      cin.ignore(numeric_limits<streamsize>::max(), '\n');
-      
-      
+
+      cout<<"\nError: Please enter letters only. Please try again.";
+
+      cout << "Enter any native Filipino word to translate below\n> ";
+
+      getline(cin, filipinoWord);
+      transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
+                [](unsigned char c) {
+                  return tolower(c);
+                }); 
     }
 
 
