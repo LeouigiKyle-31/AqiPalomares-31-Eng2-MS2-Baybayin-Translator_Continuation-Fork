@@ -20,9 +20,9 @@ string baybayin_convert(string phoneme) {
   return BAYBAYIN_MAP.at(phoneme);
 };
 
-bool numInInput(string inputString){
-  for(const auto& character : inputString){
-    if (isdigit(character)){
+bool numInInput(string inputString) {
+  for (const auto &character : inputString) {
+    if (isdigit(character)) {
       return true;
     }
   }
@@ -32,7 +32,7 @@ bool numInInput(string inputString){
 int main() {
 
   SetConsoleOutputCP(CP_UTF8); // Force UTF-8 To avoid garbled output
-  
+
   while (true) {
 
     string filipinoWord{};
@@ -47,23 +47,18 @@ int main() {
               [](unsigned char c) {
                 return tolower(c);
               }); // Convert input to lowercase
-    
 
-    while (numInInput(filipinoWord)){
+    while (numInInput(filipinoWord)) {
 
-      cout<<"\nError: Please enter letters only. Please try again.";
+      cout << "\nError: Please enter letters only. Please try again.";
 
       cout << "Enter any native Filipino word to translate below\n> ";
 
       getline(cin, filipinoWord);
       transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
-                [](unsigned char c) {
-                  return tolower(c);
-                }); 
+                [](unsigned char c) { return tolower(c); });
     }
 
-
-    
     const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
                                        "k", "l", "m", "n", "p", "q", "r",
                                        "s", "t", "v", "w", "x", "y", "z"};
@@ -84,32 +79,39 @@ int main() {
       int consonantPresent =
           count(consonants.begin(), consonants.end(),
                 currentLetter); // Check if current letter is a consonant
-      
+
       // TODO: Add try/catch loop
+      try {
+        if (consonantPresent != 0) {
+          if (currentLetter == "n" && nextLetter == "g") {
+            currentLetter = "ng";
+            ++indexCounter;
+          }
+          baybayinWord += baybayin_convert(currentLetter);
 
-      if (consonantPresent != 0) {
-        if (currentLetter == "n" && nextLetter == "g") {
-          currentLetter = "ng";
-          ++indexCounter;
-        }      
-        baybayinWord += baybayin_convert(currentLetter);
+          if (nextLetter == "a") {
+            baybayinWord += "";
+          } else if (nextLetter == "e" || nextLetter == "i") {
+            baybayinWord += "ᜒ";
+          } else if (nextLetter == "o" || nextLetter == "u") {
+            baybayinWord += "ᜓ";
+          } else {
+            baybayinWord += "᜔";
+          }
 
-        if (nextLetter == "a") {
-          baybayinWord += "";
-        } else if (nextLetter == "e" || nextLetter == "i") {
-          baybayinWord += "ᜒ";
-        } else if (nextLetter == "o" || nextLetter == "u") {
-          baybayinWord += "ᜓ";
+          if (currentLetter != "ng") {
+            ++indexCounter;
+          }
+
         } else {
-          baybayinWord += "᜔";
+          baybayinWord += baybayin_convert(currentLetter);
         }
+      }
+      catch (const out_of_range){
+        cout << "Error: A character with no equivalent Baybayin glyph was found\n";
+        cout << "You may have inputted an invalid character or one that has no Baybayin equivalent\n";
+        cout << "Please check your input";
 
-        if (currentLetter != "ng") {
-          ++indexCounter;
-        }
-
-      } else {
-        baybayinWord += baybayin_convert(currentLetter);
       }
       ++indexCounter;
     }
@@ -120,8 +122,8 @@ int main() {
     cout << "\nDo you wanna run the program again?[Y/n]: ";
     cin >> repeatDecision;
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear input buffer to avoid skipping next input
-
+    cin.ignore(numeric_limits<streamsize>::max(),
+               '\n'); // Clear input buffer to avoid skipping next input
 
     if (repeatDecision == "Y" || repeatDecision == "y") {
       system("cls");
