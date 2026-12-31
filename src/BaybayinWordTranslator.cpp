@@ -52,7 +52,7 @@ int main() {
 
       cout << "\nError: Please enter letters only. Please try again.";
 
-      cout << "Enter any native Filipino word to translate below\n> ";
+      cout << "\nEnter any native Filipino word to translate below\n> ";
 
       getline(cin, filipinoWord);
       transform(filipinoWord.begin(), filipinoWord.end(), filipinoWord.begin(),
