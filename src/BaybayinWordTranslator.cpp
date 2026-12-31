@@ -4,6 +4,7 @@
 #include <iostream>
 #include <limits>
 #include <map>
+#include <stdexcept>
 #include <string>
 #include <vector>
 #include <windows.h>
@@ -62,13 +63,14 @@ int main() {
     }
 
 
-    string baybayinWord{};
+    
     const vector<string> consonants = {"b", "c", "d", "f", "g", "h", "j",
                                        "k", "l", "m", "n", "p", "q", "r",
                                        "s", "t", "v", "w", "x", "y", "z"};
 
     const vector<string> vowels = {"a", "e", "i", "o", "u"};
 
+    string baybayinWord{};
     int indexCounter = 0;
     while (indexCounter < (filipinoWord.size())) {
 
@@ -113,7 +115,6 @@ int main() {
     }
 
     cout << "Translated: " << baybayinWord << endl;
-    cout << "You can copy paste the text above to its intended destination";
 
     string repeatDecision{};
     cout << "\nDo you wanna run the program again?[Y/n]: ";
