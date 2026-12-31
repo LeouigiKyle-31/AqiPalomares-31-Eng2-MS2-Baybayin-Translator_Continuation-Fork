@@ -66,6 +66,7 @@ int main() {
     const vector<string> vowels = {"a", "e", "i", "o", "u"};
 
     string baybayinWord{};
+    bool exceptionRaised = false;
     int indexCounter = 0;
     while (indexCounter < (filipinoWord.size())) {
 
@@ -108,6 +109,8 @@ int main() {
         }
       }
       catch (const out_of_range){
+        exceptionRaised = true;
+
         cout << "Error: A character with no equivalent Baybayin glyph was found\n";
         cout << "You may have inputted an invalid character or one that has no Baybayin equivalent\n";
         cout << "Please check your input";
@@ -116,7 +119,9 @@ int main() {
       ++indexCounter;
     }
 
-    cout << "Translated: " << baybayinWord << endl;
+    if (exceptionRaised == false){
+      cout << "Translated: " << baybayinWord << endl;
+    }
 
     string repeatDecision{};
     cout << "\nDo you wanna run the program again?[Y/n]: ";
