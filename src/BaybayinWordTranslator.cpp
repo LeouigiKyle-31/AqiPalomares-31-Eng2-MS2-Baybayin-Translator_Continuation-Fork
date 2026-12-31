@@ -81,7 +81,7 @@ int main() {
           count(consonants.begin(), consonants.end(),
                 currentLetter); // Check if current letter is a consonant
 
-      // TODO: Add try/catch loop
+      
       try {
         if (consonantPresent != 0) {
           if (currentLetter == "n" && nextLetter == "g") {
