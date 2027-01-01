@@ -9,7 +9,7 @@ _(The original content of the README can be found below)_
 This is a Tagalog Baybayin ~~Translator~~ Transliterator that translates a user inputted Filipino word into Baybayin script.
 ## Prerequisites
 - A C/C++ compiler (GCC/Clang)
-- The `Noto Sans Tagalog` font (can be installed from [https://fonts.google.com/noto/specimen/Noto+Sans+Tagalog?preview.script=Tglg&preview.lang=fil_Tglg](https://fonts.google.com/noto/specimen/Noto+Sans+Tagalog?preview.script=Tglg&preview.lang=fil_Tglg)
+- The `Noto Sans Tagalog` font (can be installed from [https://fonts.google.com/noto/specimen/Noto+Sans+Tagalog?preview.script=Tglg&preview.lang=fil_Tglg](https://fonts.google.com/noto/specimen/Noto+Sans+Tagalog?preview.script=Tglg&preview.lang=fil_Tglg))
 
 ## Instructions for operation
 1. Download the repository as a ZIP file or clone it using the following Git command:
